@@ -18,7 +18,7 @@ use super::*;
 fn as_ref() {
     assert_eq!(Bom::Null.as_ref(), "[not set]");
     assert_eq!(Bom::Bocu1.as_ref(), "BOCU-1");
-    assert_eq!(Bom::Gb18030.as_ref(), "GB-18030");
+    assert_eq!(Bom::Gb18030.as_ref(), "GB 18030");
     assert_eq!(Bom::Scsu.as_ref(), "SCSU");
     assert_eq!(Bom::UtfEbcdic.as_ref(), "UTF-EBCDIC");
     assert_eq!(Bom::Utf1.as_ref(), "UTF-1");

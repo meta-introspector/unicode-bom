@@ -12,6 +12,23 @@
 // implied. See the License for the specific language governing
 // permissions and limitations under the License.
 
+//! Detects and classifies
+//! [Unicode byte-order marks](https://en.wikipedia.org/wiki/Byte_order_mark).
+//!
+//! ## Usage
+//!
+//! ```
+//! use std::path::Path;
+//! use unicode_bom::Bom;
+//!
+//! // Detect the BOM in a file on disk
+//! assert_eq!(Bom::from(Path::new("fixtures/ascii.txt")), Bom::Null);
+//! assert_eq!(Bom::from(Path::new("fixtures/utf16-le.txt")), Bom::Utf16Le);
+//!
+//! // Detect the BOM in a byte array
+//! assert_eq!(Bom::from(&[0u8, 0u8, 0xfeu8, 0xffu8][0..]), Bom::Utf32Be);
+//! ```
+
 use std::fmt::{self, Display, Formatter};
 use std::fs::File;
 use std::io::{ErrorKind, Read};
@@ -20,28 +37,53 @@ use std::path::Path;
 #[cfg(test)]
 mod test;
 
+/// Unicode byte-order mark (BOM) abstraction.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Bom {
+    /// Indicates no BOM was detected.
     Null,
+
+    /// Indicates [BOCU-1](https://www.unicode.org/notes/tn6/) BOM was detected.
     Bocu1,
+
+    /// Indicates [GB 18030](https://en.wikipedia.org/wiki/GB_18030) BOM was detected.
     Gb18030,
+
+    /// Indicates [SCSU](https://www.unicode.org/reports/tr6/) BOM was detected.
     Scsu,
+
+    /// Indicates [UTF-EBCIDC](https://www.unicode.org/reports/tr16/) BOM was detected.
     UtfEbcdic,
+
+    /// Indicates [UTF-1](https://en.wikipedia.org/wiki/UTF-1) BOM was detected.
     Utf1,
+
+    /// Indicates [UTF-7](https://tools.ietf.org/html/rfc2152) BOM was detected.
     Utf7,
+
+    /// Indicates [UTF-8](https://tools.ietf.org/html/rfc3629) BOM was detected.
     Utf8,
+
+    /// Indicates [UTF-16](https://tools.ietf.org/html/rfc2781) (big-endian) BOM was detected.
     Utf16Be,
+
+    /// Indicates [UTF-16](https://tools.ietf.org/html/rfc2781) (little-endian) BOM was detected.
     Utf16Le,
+
+    /// Indicates [UTF-32](https://www.unicode.org/reports/tr19/) (big-endian) BOM was detected.
     Utf32Be,
+
+    /// Indicates [UTF-32](https://www.unicode.org/reports/tr19/) (little-endian) BOM was detected.
     Utf32Le,
 }
 
 impl AsRef<str> for Bom {
+    /// Returns a `&str` representation of the BOM type.
     fn as_ref(&self) -> &str {
         match *self {
             Bom::Null => "[not set]",
             Bom::Bocu1 => "BOCU-1",
-            Bom::Gb18030 => "GB-18030",
+            Bom::Gb18030 => "GB 18030",
             Bom::Scsu => "SCSU",
             Bom::UtfEbcdic => "UTF-EBCDIC",
             Bom::Utf1 => "UTF-1",
@@ -56,12 +98,14 @@ impl AsRef<str> for Bom {
 }
 
 impl Default for Bom {
+    /// Returns the default/empty BOM type, `Bom::Null`.
     fn default() -> Self {
         Bom::Null
     }
 }
 
 impl Display for Bom {
+    /// Formats the BOM type as a `String`.
     fn fmt(&self, formatter: &mut Formatter) -> fmt::Result {
         write!(formatter, "{}", self.as_ref())
     }
@@ -76,6 +120,7 @@ macro_rules! compare_slice {
 }
 
 impl From<&[u8]> for Bom {
+    /// Detect the BOM type from a byte array.
     fn from(slice: &[u8]) -> Self {
         if slice.len() >= 2 {
             match slice[0] {
@@ -147,6 +192,13 @@ impl From<&[u8]> for Bom {
 }
 
 impl From<&mut File> for Bom {
+    /// Detect the BOM type in a `File` instance.
+    ///
+    /// Note that I/O errors are swallowed by this method.
+    /// If the file does not exist
+    /// or there are insufficient permissions for instance,
+    /// the default type, `Bom::Null`,
+    /// will be returned.
     fn from(file: &mut File) -> Self {
         let mut data = [0u8; 4];
         let mut result = file.read_exact(&mut data);
@@ -180,6 +232,13 @@ impl From<&mut File> for Bom {
 }
 
 impl From<&Path> for Bom {
+    /// Detect the BOM type in a file on disk.
+    ///
+    /// Note that I/O errors are swallowed by this method.
+    /// If the file does not exist
+    /// or there are insufficient permissions for instance,
+    /// the default type, `Bom::Null`,
+    /// will be returned.
     fn from(path: &Path) -> Self {
         match File::open(path) {
             Ok(mut file) => Bom::from(&mut file),
