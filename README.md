@@ -37,7 +37,7 @@ unicode-bom = "0"
 ```rust
 use unicode_bom::Bom;
 
-let bom = Bom::from(Path::new("foo.txt"));
+let bom = Bom::from("foo.txt");
 match bom {
     Bom::Null => {
         // No BOM was detected
