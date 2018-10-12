@@ -90,14 +90,13 @@ impl From<&[u8]> for Bom {
                     }
                 }
                 0x2b => {
-                    if compare_slice!(slice, 4, [1 => 0x2f, 2 => 0x76]) {
-                        if slice[3] == 0x38
+                    if compare_slice!(slice, 4, [1 => 0x2f, 2 => 0x76])
+                        && (slice[3] == 0x38
                             || slice[3] == 0x39
                             || slice[3] == 0x2b
-                            || slice[3] == 0x2f
-                        {
-                            return Bom::Utf7;
-                        }
+                            || slice[3] == 0x2f)
+                    {
+                        return Bom::Utf7;
                     }
                 }
                 0x84 => {
@@ -172,7 +171,7 @@ impl From<&mut File> for Bom {
             }
         }
 
-        if let Ok(_) = result {
+        if result.is_ok() {
             Bom::from(&data[0..])
         } else {
             Bom::Null
