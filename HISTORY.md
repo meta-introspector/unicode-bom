@@ -1,5 +1,20 @@
 # Change log
 
+## 0.1.1
+
+### Bug fixes
+
+* crate: update docs link to point to gitlab instead of docs.rs (5085a1a)
+* docs: fix license badge URL (ef2f7ef)
+* docs: remove stale old reference to Path in readme (f5f9bc9)
+
+### Other changes
+
+* ci: build docs in CI (83ba4b3)
+* ci: build on stable in CI (5e57fa4)
+* crate: add toolchain file (bf10c10)
+* crate: link to docs (fc7a19e)
+
 ## 0.1.0
 
 ### New features
