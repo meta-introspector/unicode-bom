@@ -15,6 +15,7 @@
 use std::fmt::{self, Display, Formatter};
 use std::fs::File;
 use std::io::{ErrorKind, Read};
+use std::path::Path;
 
 #[cfg(test)]
 mod test;
@@ -175,6 +176,15 @@ impl From<&mut File> for Bom {
             Bom::from(&data[0..])
         } else {
             Bom::Null
+        }
+    }
+}
+
+impl From<&Path> for Bom {
+    fn from(path: &Path) -> Self {
+        match File::open(path) {
+            Ok(mut file) => Bom::from(&mut file),
+            Err(_) => Bom::Null,
         }
     }
 }

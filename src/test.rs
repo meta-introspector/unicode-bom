@@ -13,6 +13,7 @@
 // permissions and limitations under the License.
 
 use std::fs::File;
+use std::path::PathBuf;
 
 use super::*;
 
@@ -120,4 +121,15 @@ fn from_file() {
 
     let mut file = File::open("fixtures/utf16-le.txt").unwrap();
     assert_eq!(Bom::from(&mut file), Bom::Utf16Le);
+}
+
+#[test]
+fn from_path() {
+    let mut path = PathBuf::new();
+    path.push("fixtures/ascii.txt");
+    assert_eq!(Bom::from(&*path), Bom::Null);
+
+    let mut path = PathBuf::new();
+    path.push("fixtures/utf16-le.txt");
+    assert_eq!(Bom::from(&*path), Bom::Utf16Le);
 }
