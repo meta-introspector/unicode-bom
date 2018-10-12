@@ -32,6 +32,7 @@ pages:
     CARGO_HOME: "$CI_PROJECT_DIR/cargo"
   script:
     - cargo doc
+    - rm -rf public
     - mv target/doc public
   cache:
     key: pages
