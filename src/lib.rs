@@ -13,6 +13,8 @@
 // permissions and limitations under the License.
 
 use std::fmt::{self, Display, Formatter};
+use std::fs::File;
+use std::io::{ErrorKind, Read};
 
 #[cfg(test)]
 mod test;
@@ -141,6 +143,39 @@ impl From<&[u8]> for Bom {
         }
 
         Bom::Null
+    }
+}
+
+impl From<&mut File> for Bom {
+    fn from(file: &mut File) -> Self {
+        let mut data = [0u8; 4];
+        let mut result = file.read_exact(&mut data);
+
+        if let Err(ref error) = result {
+            if error.kind() == ErrorKind::UnexpectedEof {
+                let short_data = [0u8; 3];
+                result = file.read_exact(&mut data);
+
+                if let Err(ref error) = result {
+                    if error.kind() == ErrorKind::UnexpectedEof {
+                        let short_data = [0u8; 2];
+                        result = file.read_exact(&mut data);
+                        data[0] = short_data[0];
+                        data[1] = short_data[1];
+                    }
+                } else {
+                    data[0] = short_data[0];
+                    data[1] = short_data[1];
+                    data[2] = short_data[2];
+                }
+            }
+        }
+
+        if let Ok(_) = result {
+            Bom::from(&data[0..])
+        } else {
+            Bom::Null
+        }
     }
 }
 

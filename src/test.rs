@@ -12,6 +12,8 @@
 // implied. See the License for the specific language governing
 // permissions and limitations under the License.
 
+use std::fs::File;
+
 use super::*;
 
 #[test]
@@ -109,4 +111,13 @@ fn from_slice() {
     assert_slice!([0xff, 0xfe, 0], Utf16Le);
     assert_slice!([0xff, 0xfe, 0, 0], Utf32Le);
     assert_slice!([0xff, 0xfe, 0, 1], Utf16Le);
+}
+
+#[test]
+fn from_file() {
+    let mut file = File::open("fixtures/ascii.txt").unwrap();
+    assert_eq!(Bom::from(&mut file), Bom::Null);
+
+    let mut file = File::open("fixtures/utf16-le.txt").unwrap();
+    assert_eq!(Bom::from(&mut file), Bom::Utf16Le);
 }
