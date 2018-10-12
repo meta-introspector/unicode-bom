@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.2
+
+### Other changes
+
+* crate: fix gitlab build status badge (16f5a9a)
+
 ## 0.1.1
 
 ### Bug fixes
