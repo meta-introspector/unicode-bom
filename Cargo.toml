@@ -5,6 +5,7 @@ edition = "2018"
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://gitlab.com/philbooth/unicode-bom"
+documentation = "https://docs.rs/crate/unicode-bom/0.1.0"
 description = "Unicode byte-order mark detection for files and byte arrays."
 keywords = ["unicode","bom","utf","byte","order"]
 categories = ["parsing","encoding"]
