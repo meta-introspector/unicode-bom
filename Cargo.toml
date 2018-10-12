@@ -12,7 +12,7 @@ categories = ["parsing","encoding"]
 authors = ["Phil Booth <pmbooth@gmail.com>"]
 
 [badges]
-gitlab = { repository = "https://gitlab.com/philbooth/unicode-bom", branch = "master" }
+gitlab = { repository = "philbooth/unicode-bom", branch = "master" }
 maintenance = { status = "actively-developed" }
 
 [dependencies]
