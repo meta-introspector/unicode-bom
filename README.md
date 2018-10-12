@@ -13,6 +13,7 @@ for Rust projects.
 * [How do I install it?](#how-do-i-install-it)
 * [How do I use it?](#how-do-i-use-it)
 * [How do I set up the build environment?](#how-do-i-set-up-the-build-environment)
+* [Is there API documentation?](#is-there-api-documentation)
 * [Is there a change log?](#is-there-a-change-log)
 * [What license is it published under?](#what-license-is-it-published-under)
 
@@ -41,6 +42,11 @@ unicode-bom = "0"
 ```
 
 ## How do I use it?
+
+For more information
+see the [API docs](https://philbooth.gitlab.io/unicode-bom/unicode_bom/),
+but the general gist
+is as follows:
 
 ```rust
 use unicode_bom::Bom;
@@ -106,6 +112,10 @@ And run the tests:
 ```
 cargo t
 ```
+
+## Is there API documentation?
+
+[Yes](https://philbooth.gitlab.io/unicode-bom/unicode_bom/).
 
 ## Is there a change log?
 
