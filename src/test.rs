@@ -122,9 +122,6 @@ fn from_file() {
 
 #[test]
 fn from_path() {
-    let path = Path::new("fixtures/ascii.txt");
-    assert_eq!(Bom::from(path), Bom::Null);
-
-    let path = Path::new("fixtures/utf16-le.txt");
-    assert_eq!(Bom::from(path), Bom::Utf16Le);
+    assert_eq!(Bom::from("fixtures/ascii.txt"), Bom::Null);
+    assert_eq!(Bom::from("fixtures/utf16-le.txt"), Bom::Utf16Le);
 }

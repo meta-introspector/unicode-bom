@@ -18,12 +18,11 @@
 //! ## Usage
 //!
 //! ```
-//! use std::path::Path;
 //! use unicode_bom::Bom;
 //!
 //! // Detect the BOM in a file on disk
-//! assert_eq!(Bom::from(Path::new("fixtures/ascii.txt")), Bom::Null);
-//! assert_eq!(Bom::from(Path::new("fixtures/utf16-le.txt")), Bom::Utf16Le);
+//! assert_eq!(Bom::from("fixtures/ascii.txt"), Bom::Null);
+//! assert_eq!(Bom::from("fixtures/utf16-le.txt"), Bom::Utf16Le);
 //!
 //! // Detect the BOM in a byte array
 //! assert_eq!(Bom::from(&[0u8, 0u8, 0xfeu8, 0xffu8][0..]), Bom::Utf32Be);
@@ -32,7 +31,6 @@
 use std::fmt::{self, Display, Formatter};
 use std::fs::File;
 use std::io::{ErrorKind, Read};
-use std::path::Path;
 
 #[cfg(test)]
 mod test;
@@ -231,7 +229,7 @@ impl From<&mut File> for Bom {
     }
 }
 
-impl From<&Path> for Bom {
+impl From<&str> for Bom {
     /// Detect the BOM type in a file on disk.
     ///
     /// Note that I/O errors are swallowed by this method.
@@ -239,7 +237,7 @@ impl From<&Path> for Bom {
     /// or there are insufficient permissions for instance,
     /// the default type, `Bom::Null`,
     /// will be returned.
-    fn from(path: &Path) -> Self {
+    fn from(path: &str) -> Self {
         match File::open(path) {
             Ok(mut file) => Bom::from(&mut file),
             Err(_) => Bom::Null,
