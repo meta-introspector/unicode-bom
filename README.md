@@ -8,6 +8,14 @@
 [Unicode byte-order mark](https://en.wikipedia.org/wiki/Byte_order_mark) detection
 for Rust projects.
 
+* [What does it do?](#what-does-it-do)
+* [What doesn't it do?](#what-doesnt-it-do)
+* [How do I install it?](#how-do-i-install-it)
+* [How do I use it?](#how-do-i-use-it)
+* [How do I set up the build environment?](#how-do-i-set-up-the-build-environment)
+* [Is there a change log?](#is-there-a-change-log)
+* [What license is it published under?](#what-license-is-it-published-under)
+
 ## What does it do?
 
 `unicode-bom` will read
