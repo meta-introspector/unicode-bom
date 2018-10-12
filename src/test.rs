@@ -12,9 +12,6 @@
 // implied. See the License for the specific language governing
 // permissions and limitations under the License.
 
-use std::fs::File;
-use std::path::PathBuf;
-
 use super::*;
 
 #[test]
@@ -125,11 +122,9 @@ fn from_file() {
 
 #[test]
 fn from_path() {
-    let mut path = PathBuf::new();
-    path.push("fixtures/ascii.txt");
-    assert_eq!(Bom::from(&*path), Bom::Null);
+    let path = Path::new("fixtures/ascii.txt");
+    assert_eq!(Bom::from(path), Bom::Null);
 
-    let mut path = PathBuf::new();
-    path.push("fixtures/utf16-le.txt");
-    assert_eq!(Bom::from(&*path), Bom::Utf16Le);
+    let path = Path::new("fixtures/utf16-le.txt");
+    assert_eq!(Bom::from(path), Bom::Utf16Le);
 }
