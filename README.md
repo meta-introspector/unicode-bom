@@ -3,7 +3,7 @@
 [![Build status](https://gitlab.com/philbooth/unicode-bom/badges/master/pipeline.svg)](https://gitlab.com/philbooth/unicode-bom/pipelines)
 [![Crate status](https://img.shields.io/crates/v/unicode-bom.svg)](https://crates.io/crates/unicode_bom)
 [![Downloads](https://img.shields.io/crates/d/unicode-bom.svg)](https://crates.io/crates/unicode_bom)
-[![License](https://img.shields.io/crates/d/unicode-bom.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License](https://img.shields.io/crates/l/unicode-bom.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 [Unicode byte-order mark](https://en.wikipedia.org/wiki/Byte_order_mark) detection
 for Rust projects.
