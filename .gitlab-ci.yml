@@ -1,22 +1,45 @@
-image: "rustdocker/rust:stable"
+stages:
+  - test
+  - doc
 
-cache:
-  key: "$CI_JOB_NAME"
-  untracked: true
-  paths:
-    - $HOME/.cargo/
-    - target/
-
-variables:
-  RUST_BACKTRACE: "1"
-
-before_script:
-  - rustup component add rustfmt-preview
-  - rustup component add clippy-preview
-
-test:cargo:
+tests:
+  stage: test
+  image: "rust:latest"
+  variables:
+    CARGO_HOME: "$CI_PROJECT_DIR/cargo"
+    RUST_BACKTRACE: "1"
+  before_script:
+    - rustc --version
+    - cargo --version
+    - rustup component add rustfmt-preview
+    - rustup component add clippy-preview
   script:
-    - rustc --version && cargo --version
+    - cargo b
     - cargo fmt -- --check
     - cargo clippy
-    - cargo t -- --test-threads=1
+    - cargo t
+  cache:
+    key: tests
+    untracked: true
+    paths:
+      - "$CARGO_HOME/"
+      - target/
+
+pages:
+  stage: doc
+  image: "rust:latest"
+  variables:
+    CARGO_HOME: "$CI_PROJECT_DIR/cargo"
+  script:
+    - cargo doc
+    - mv target/doc public
+  cache:
+    key: pages
+    untracked: true
+    paths:
+      - "$CARGO_HOME/"
+  only:
+    - master
+  artifacts:
+    paths:
+      - public
