@@ -1,5 +1,20 @@
 # Change log
 
+## 1.0.0
+
+### Breaking changes
+
+* api: prefer FromStr to From<&str> for parsing from named files (6e76812)
+
+### Bug fixes
+
+* ci: fix writes to public/ in pages builds (da9e7cb)
+
+### Other changes
+
+* docs: link to API docs from readme (aca453d)
+* docs: add content links to readme (ecfa529)
+
 ## 0.1.2
 
 ### Other changes
