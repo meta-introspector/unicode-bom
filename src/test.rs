@@ -32,7 +32,23 @@ fn as_ref() {
 
 #[test]
 fn to_string() {
-    assert_eq!(Bom::Null.to_string(), "[not set]");
+    assert_eq!(Bom::Null.to_string(), Bom::Null.as_ref());
+}
+
+#[test]
+fn len() {
+    assert_eq!(Bom::Null.len(), 0);
+    assert_eq!(Bom::Bocu1.len(), 3);
+    assert_eq!(Bom::Gb18030.len(), 4);
+    assert_eq!(Bom::Scsu.len(), 3);
+    assert_eq!(Bom::UtfEbcdic.len(), 4);
+    assert_eq!(Bom::Utf1.len(), 3);
+    assert_eq!(Bom::Utf7.len(), 4);
+    assert_eq!(Bom::Utf8.len(), 3);
+    assert_eq!(Bom::Utf16Be.len(), 2);
+    assert_eq!(Bom::Utf16Le.len(), 2);
+    assert_eq!(Bom::Utf32Be.len(), 4);
+    assert_eq!(Bom::Utf32Le.len(), 4);
 }
 
 #[test]
@@ -118,6 +134,9 @@ fn from_file() {
 
     let mut file = File::open("fixtures/utf16-le.txt").unwrap();
     assert_eq!(Bom::from(&mut file), Bom::Utf16Le);
+
+    let mut file = File::open("fixtures/utf32-le.txt").unwrap();
+    assert_eq!(Bom::from(&mut file), Bom::Utf32Le);
 }
 
 #[test]
@@ -127,5 +146,8 @@ fn from_path() -> Result<(), Error> {
 
     let bom: Bom = "fixtures/utf16-le.txt".parse()?;
     assert_eq!(bom, Bom::Utf16Le);
+
+    let bom: Bom = "fixtures/utf32-le.txt".parse()?;
+    assert_eq!(bom, Bom::Utf32Le);
     Ok(())
 }

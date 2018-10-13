@@ -20,13 +20,20 @@
 //! ```
 //! use unicode_bom::Bom;
 //!
-//! // Detect the UTF-16 LE BOM in a file on disk
+//! // Detect the UTF-32 (little-endian) BOM in a file on disk
+//! let bom: Bom = "fixtures/utf32-le.txt".parse().unwrap();
+//! assert_eq!(bom, Bom::Utf32Le);
+//! assert_eq!(bom.len(), 4);
+//!
+//! // Detect the UTF-16 (little-endian) BOM in a file on disk
 //! let bom: Bom = "fixtures/utf16-le.txt".parse().unwrap();
 //! assert_eq!(bom, Bom::Utf16Le);
+//! assert_eq!(bom.len(), 2);
 //!
 //! // Detect no BOM in a file on disk
 //! let bom: Bom = "fixtures/ascii.txt".parse().unwrap();
 //! assert_eq!(bom, Bom::Null);
+//! assert_eq!(bom.len(), 0);
 //!
 //! // Detect the BOM in a byte array
 //! let bytes = [0u8, 0u8, 0xfeu8, 0xffu8];
@@ -79,6 +86,26 @@ pub enum Bom {
 
     /// Indicates [UTF-32](https://www.unicode.org/reports/tr19/) (little-endian) BOM was detected.
     Utf32Le,
+}
+
+impl Bom {
+    /// Returns the size in bytes of the BOM.
+    pub fn len(&self) -> usize {
+        match *self {
+            Bom::Null => 0,
+            Bom::Bocu1 => 3,
+            Bom::Gb18030 => 4,
+            Bom::Scsu => 3,
+            Bom::UtfEbcdic => 4,
+            Bom::Utf1 => 3,
+            Bom::Utf7 => 4,
+            Bom::Utf8 => 3,
+            Bom::Utf16Be => 2,
+            Bom::Utf16Le => 2,
+            Bom::Utf32Be => 4,
+            Bom::Utf32Le => 4,
+        }
+    }
 }
 
 impl AsRef<str> for Bom {
