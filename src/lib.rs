@@ -234,6 +234,7 @@ impl From<&mut File> for Bom {
 }
 
 impl FromStr for Bom {
+    /// A `std::io::Error` instance returned by `std::fs::File::open`.
     type Err = Error;
 
     /// Parse the BOM type from the file located at `path`.
