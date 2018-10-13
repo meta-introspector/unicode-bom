@@ -38,12 +38,12 @@ in `Cargo.toml`:
 
 ```toml
 [dependencies]
-unicode-bom = "0"
+unicode-bom = "1"
 ```
 
 ## How do I use it?
 
-For more information
+For more detailed information
 see the [API docs](https://philbooth.gitlab.io/unicode-bom/unicode_bom/),
 but the general gist
 is as follows:
@@ -51,7 +51,8 @@ is as follows:
 ```rust
 use unicode_bom::Bom;
 
-let bom = Bom::from("foo.txt");
+// The BOM can be parsed from a file on disk via the `FromStr` trait...
+let bom: Bom = "foo.txt".parse().unwrap();
 match bom {
     Bom::Null => {
         // No BOM was detected
@@ -90,6 +91,10 @@ match bom {
         // UTF-32 (little-endian) BOM was detected
     }
 }
+
+// ...or you can detect the BOM in a byte array
+let bytes = [0u8, 0u8, 0xfeu8, 0xffu8];
+assert_eq!(Bom::from(&bytes[0..]), Bom::Utf32Be);
 ```
 
 ## How do I set up the build environment?

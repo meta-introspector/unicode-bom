@@ -121,7 +121,11 @@ fn from_file() {
 }
 
 #[test]
-fn from_path() {
-    assert_eq!(Bom::from("fixtures/ascii.txt"), Bom::Null);
-    assert_eq!(Bom::from("fixtures/utf16-le.txt"), Bom::Utf16Le);
+fn from_path() -> Result<(), Error> {
+    let bom: Bom = "fixtures/ascii.txt".parse()?;
+    assert_eq!(bom, Bom::Null);
+
+    let bom: Bom = "fixtures/utf16-le.txt".parse()?;
+    assert_eq!(bom, Bom::Utf16Le);
+    Ok(())
 }

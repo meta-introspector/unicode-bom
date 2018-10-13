@@ -20,17 +20,23 @@
 //! ```
 //! use unicode_bom::Bom;
 //!
-//! // Detect the BOM in a file on disk
-//! assert_eq!(Bom::from("fixtures/ascii.txt"), Bom::Null);
-//! assert_eq!(Bom::from("fixtures/utf16-le.txt"), Bom::Utf16Le);
+//! // Detect the UTF-16 LE BOM in a file on disk
+//! let bom: Bom = "fixtures/utf16-le.txt".parse().unwrap();
+//! assert_eq!(bom, Bom::Utf16Le);
+//!
+//! // Detect no BOM in a file on disk
+//! let bom: Bom = "fixtures/ascii.txt".parse().unwrap();
+//! assert_eq!(bom, Bom::Null);
 //!
 //! // Detect the BOM in a byte array
-//! assert_eq!(Bom::from(&[0u8, 0u8, 0xfeu8, 0xffu8][0..]), Bom::Utf32Be);
+//! let bytes = [0u8, 0u8, 0xfeu8, 0xffu8];
+//! assert_eq!(Bom::from(&bytes[0..]), Bom::Utf32Be);
 //! ```
 
 use std::fmt::{self, Display, Formatter};
 use std::fs::File;
-use std::io::{ErrorKind, Read};
+use std::io::{Error, ErrorKind, Read};
+use std::str::FromStr;
 
 #[cfg(test)]
 mod test;
@@ -190,12 +196,10 @@ impl From<&[u8]> for Bom {
 }
 
 impl From<&mut File> for Bom {
-    /// Detect the BOM type in a `File` instance.
+    /// Detect the BOM type from a `File` instance.
     ///
     /// Note that I/O errors are swallowed by this method.
-    /// If the file does not exist
-    /// or there are insufficient permissions for instance,
-    /// the default type, `Bom::Null`,
+    /// Instead the default type, `Bom::Null`,
     /// will be returned.
     fn from(file: &mut File) -> Self {
         let mut data = [0u8; 4];
@@ -229,19 +233,13 @@ impl From<&mut File> for Bom {
     }
 }
 
-impl From<&str> for Bom {
-    /// Detect the BOM type in a file on disk.
-    ///
-    /// Note that I/O errors are swallowed by this method.
-    /// If the file does not exist
-    /// or there are insufficient permissions for instance,
-    /// the default type, `Bom::Null`,
-    /// will be returned.
-    fn from(path: &str) -> Self {
-        match File::open(path) {
-            Ok(mut file) => Bom::from(&mut file),
-            Err(_) => Bom::Null,
-        }
+impl FromStr for Bom {
+    type Err = Error;
+
+    /// Parse the BOM type from the file located at `path`.
+    fn from_str(path: &str) -> Result<Self, Self::Err> {
+        let mut file = File::open(path)?;
+        Ok(Bom::from(&mut file))
     }
 }
 
