@@ -1,5 +1,15 @@
 # Change log
 
+## 1.1.0
+
+### New features
+
+* api: implement Bom::len() to return the size in bytes (c5d5810)
+
+### Other changes
+
+* docs: add a doc comment for the FromStr Err type (5406fbd)
+
 ## 1.0.0
 
 ### Breaking changes
