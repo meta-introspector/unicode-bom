@@ -1,5 +1,11 @@
 # Change log
 
+## 1.1.2
+
+### Other changes
+
+* code: cargo fmt (a8573f0)
+
 ## 1.1.1
 
 ### Refactorings
