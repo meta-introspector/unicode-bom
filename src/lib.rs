@@ -215,8 +215,7 @@ impl From<&[u8]> for Bom {
                 }
                 0xff => {
                     if slice[1] == 0xfe {
-                        if compare_tail!(slice, [0, 0], 2)
-                        {
+                        if compare_tail!(slice, [0, 0], 2) {
                             return Bom::Utf32Le;
                         }
 
