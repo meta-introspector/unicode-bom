@@ -1,5 +1,17 @@
 # Change log
 
+## 1.1.1
+
+### Refactorings
+
+* logic: cleaner compare_tail! macro syntax (3a6ca2d)
+* tests: rename assert_slice! macro to assert_bom! (ec71494)
+
+### Other changes
+
+* tests: extra assertions to ensure trailing bytes are ignored (49e9005)
+* docs: fix weird version replacement insanity in change log (c346ce3)
+
 ## 1.1.0
 
 ### New features
