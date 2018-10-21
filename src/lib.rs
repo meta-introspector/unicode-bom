@@ -144,18 +144,6 @@ impl Display for Bom {
 
 impl Eq for Bom {}
 
-fn compare_tail(slice: &[u8], tail: &[u8]) -> bool {
-    compare_tail_from(slice, tail, 1)
-}
-
-fn compare_tail_from(slice: &[u8], tail: &[u8], from_index: usize) -> bool {
-    compare_tail_with_length(slice, tail.len() + from_index, tail, from_index)
-}
-
-fn compare_tail_with_length(slice: &[u8], length: usize, tail: &[u8], from_index: usize) -> bool {
-    slice.len() >= length && slice[from_index..tail.len() + from_index] == tail[0..]
-}
-
 impl From<&[u8]> for Bom {
     /// Detect the BOM type from a byte array.
     fn from(slice: &[u8]) -> Self {
@@ -279,3 +267,15 @@ impl FromStr for Bom {
 
 unsafe impl Send for Bom {}
 unsafe impl Sync for Bom {}
+
+fn compare_tail(slice: &[u8], tail: &[u8]) -> bool {
+    compare_tail_from(slice, tail, 1)
+}
+
+fn compare_tail_from(slice: &[u8], tail: &[u8], from_index: usize) -> bool {
+    compare_tail_with_length(slice, tail.len() + from_index, tail, from_index)
+}
+
+fn compare_tail_with_length(slice: &[u8], length: usize, tail: &[u8], from_index: usize) -> bool {
+    slice.len() >= length && slice[from_index..tail.len() + from_index] == tail[0..]
+}
