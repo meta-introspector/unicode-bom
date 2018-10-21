@@ -1,5 +1,11 @@
 # Change log
 
+## 1.1.3
+
+### Refactorings
+
+* logic: prefer functions to macros for comparisons (b16bdf4)
+
 ## 1.1.2
 
 ### Other changes
