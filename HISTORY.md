@@ -1,5 +1,16 @@
 # Change log
 
+## 1.1.4
+
+### Refactorings
+
+* logic: reinstate macros for tail comparison (014ad76)
+* tests: prefer functions to macros for assertions (decdd93)
+
+### Other changes
+
+* code: move private functions to bottom of module (cd5d6ec)
+
 ## 1.1.3
 
 ### Refactorings
