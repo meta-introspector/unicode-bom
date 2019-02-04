@@ -144,23 +144,37 @@ impl Display for Bom {
 
 impl Eq for Bom {}
 
+macro_rules! compare_tail {
+    ($slice:ident, $bytes:expr) => {
+        compare_tail!($slice, $bytes, 1)
+    };
+
+    ($slice:ident, $bytes:expr, $from:expr) => {
+        compare_tail!($slice, $bytes.len() + $from, $bytes, $from)
+    };
+
+    ($slice:ident, $len:expr, $bytes:expr, $from:expr) => {
+        $slice.len() >= $len && $slice[$from..$from + $bytes.len()] == $bytes
+    };
+}
+
 impl From<&[u8]> for Bom {
     /// Detect the BOM type from a byte array.
     fn from(slice: &[u8]) -> Self {
         if slice.len() >= 2 {
             match slice[0] {
                 0 => {
-                    if compare_tail(slice, &[0, 0xfe, 0xff]) {
+                    if compare_tail!(slice, [0, 0xfe, 0xff]) {
                         return Bom::Utf32Be;
                     }
                 }
                 0x0e => {
-                    if compare_tail(slice, &[0xfe, 0xff]) {
+                    if compare_tail!(slice, [0xfe, 0xff]) {
                         return Bom::Scsu;
                     }
                 }
                 0x2b => {
-                    if compare_tail_with_length(slice, 4, &[0x2f, 0x76], 1)
+                    if compare_tail!(slice, 4, [0x2f, 0x76], 1)
                         && (slice[3] == 0x38
                             || slice[3] == 0x39
                             || slice[3] == 0x2b
@@ -170,27 +184,27 @@ impl From<&[u8]> for Bom {
                     }
                 }
                 0x84 => {
-                    if compare_tail(slice, &[0x31, 0x95, 0x33]) {
+                    if compare_tail!(slice, [0x31, 0x95, 0x33]) {
                         return Bom::Gb18030;
                     }
                 }
                 0xdd => {
-                    if compare_tail(slice, &[0x73, 0x66, 0x73]) {
+                    if compare_tail!(slice, [0x73, 0x66, 0x73]) {
                         return Bom::UtfEbcdic;
                     }
                 }
                 0xef => {
-                    if compare_tail(slice, &[0xbb, 0xbf]) {
+                    if compare_tail!(slice, [0xbb, 0xbf]) {
                         return Bom::Utf8;
                     }
                 }
                 0xf7 => {
-                    if compare_tail(slice, &[0x64, 0x4c]) {
+                    if compare_tail!(slice, [0x64, 0x4c]) {
                         return Bom::Utf1;
                     }
                 }
                 0xfb => {
-                    if compare_tail(slice, &[0xee, 0x28]) {
+                    if compare_tail!(slice, [0xee, 0x28]) {
                         return Bom::Bocu1;
                     }
                 }
@@ -201,7 +215,7 @@ impl From<&[u8]> for Bom {
                 }
                 0xff => {
                     if slice[1] == 0xfe {
-                        if compare_tail_from(slice, &[0, 0], 2) {
+                        if compare_tail!(slice, [0, 0], 2) {
                             return Bom::Utf32Le;
                         }
 
@@ -267,15 +281,3 @@ impl FromStr for Bom {
 
 unsafe impl Send for Bom {}
 unsafe impl Sync for Bom {}
-
-fn compare_tail(slice: &[u8], tail: &[u8]) -> bool {
-    compare_tail_from(slice, tail, 1)
-}
-
-fn compare_tail_from(slice: &[u8], tail: &[u8], from_index: usize) -> bool {
-    compare_tail_with_length(slice, tail.len() + from_index, tail, from_index)
-}
-
-fn compare_tail_with_length(slice: &[u8], length: usize, tail: &[u8], from_index: usize) -> bool {
-    slice.len() >= length && slice[from_index..tail.len() + from_index] == tail[0..]
-}
