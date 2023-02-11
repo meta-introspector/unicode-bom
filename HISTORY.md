@@ -1,5 +1,15 @@
 # Change log
 
+## 2.0.0
+
+### Breaking changes
+
+* api: implement AsRef<[u8]> for Bom (45c0e3ed98a555ee31fcdfb1740e64b7e30b9967)
+
+### Other changes
+
+* project: switch dev environment to stable (a536298f7c1f138787ea05764acfd62a24ac9745)
+
 ## 1.1.4
 
 ### Refactorings
