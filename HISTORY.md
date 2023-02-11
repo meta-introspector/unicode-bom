@@ -1,5 +1,11 @@
 # Change log
 
+## 2.0.2
+
+### Other changes
+
+* docs: fix version string in readme (8f49df5c92c176a7bd3e296992eda4fdef8b5c96)
+
 ## 2.0.1
 
 ### Bug fixes
