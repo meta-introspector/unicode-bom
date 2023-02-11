@@ -1,5 +1,11 @@
 # Change log
 
+## 2.0.1
+
+### Bug fixes
+
+* docs: fix misleasing typo in doc comment (dfc5982cf7238fc8f0b00ad7958ea89092062a84)
+
 ## 2.0.0
 
 ### Breaking changes
