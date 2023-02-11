@@ -138,7 +138,7 @@ impl AsRef<[u8]> for Bom {
     /// so it's impossible to return the fourth byte
     /// without further context.
     /// Possible values for the missing fourth byte
-    /// are `0x38`, `0x39`, `0x3a` and `0x3b`
+    /// are `0x38`, `0x39`, `0x2a` and `0x2b`.
     fn as_ref(&self) -> &[u8] {
         match *self {
             Bom::Null => &[],
