@@ -96,7 +96,7 @@ match bom {
 let bytes = [0u8, 0u8, 0xfeu8, 0xffu8];
 let bom = Bom::from(&bytes[0..]);
 assert_eq!(bom, Bom::Utf32Be);
-assert_eq(bom.len(), 4);
+assert_eq!(bom.len(), 4);
 ```
 
 ## How do I set up the build environment?
